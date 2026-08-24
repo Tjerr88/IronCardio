@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10130f">
-  <title>Iron Cardio - Dagtraining</title>
+  <title>Iron Cardio - Daily Practice</title>
   <style>
     :root {
       --ink: #171a15;
@@ -184,31 +184,31 @@
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">IC</span><span class="brand-text">Dagtraining</span></div>
+      <div class="brand"><span class="brand-mark">IC</span><span class="brand-text">Daily practice</span></div>
       <div class="top-actions">
-        <button class="quiet-btn" id="historyJump" type="button">Logboek</button>
-        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Instellingen">⚙</button>
+        <button class="quiet-btn" id="historyJump" type="button">History</button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Settings">⚙</button>
       </div>
     </header>
 
     <section class="hero">
-      <div class="eyebrow" id="todayLabel">Vandaag</div>
-      <h1>Vandaag.</h1>
+      <div class="eyebrow" id="todayLabel">Today</div>
+      <h1>Today.</h1>
     </section>
 
     <section class="readiness-card" aria-labelledby="readinessTitle">
       <div>
-        <div class="readiness-head"><strong id="readinessTitle">Hoe voelt je systeem?</strong><span class="readiness-output" id="readinessOutput">Normaal</span></div>
-        <input id="readiness" type="range" min="1" max="5" value="3" aria-label="Herstel vandaag">
+        <div class="readiness-head"><strong id="readinessTitle">How do you feel?</strong><span class="readiness-output" id="readinessOutput">Normal</span></div>
+        <input id="readiness" type="range" min="1" max="5" value="3" aria-label="Readiness today">
       </div>
-      <button class="primary-btn" id="generateBtn" type="button">Maak mijn training</button>
+      <button class="primary-btn" id="generateBtn" type="button">Generate</button>
     </section>
 
     <section class="session-card" id="sessionCard" aria-live="polite">
       <div class="session-top">
         <div class="session-labels" id="sessionLabels"></div>
-        <h2 class="session-title" id="sessionTitle">Klaar om te genereren</h2>
-        <p class="session-sub" id="sessionSub">Vul eenmalig je kettlebells en bewegingsopties in.</p>
+        <h2 class="session-title" id="sessionTitle">Ready</h2>
+        <p class="session-sub" id="sessionSub">Set up your kettlebells and skills once.</p>
       </div>
       <div class="prescription">
         <div>
@@ -220,15 +220,15 @@
     </section>
 
     <section class="why-card hidden" id="whyCard">
-      <h2>Besluit</h2>
+      <h2>Decision</h2>
       <div class="reason-list" id="reasons"></div>
     </section>
 
     <section class="controls-grid">
       <article class="control-card">
-        <h2>Sessietimer</h2>
+        <h2>Timer</h2>
         <div class="timer-display" id="timerDisplay">20:00</div>
-        <div class="timer-meta" id="timerMeta">Start rustig. Jaag niet op de klok.</div>
+        <div class="timer-meta" id="timerMeta">Start easy. Do not chase the clock.</div>
         <div class="timer-actions">
           <button class="primary-btn dark" id="timerToggle" type="button">Start</button>
           <button class="quiet-btn" id="timerReset" type="button">Reset</button>
@@ -236,22 +236,22 @@
       </article>
 
       <article class="control-card">
-        <h2>Sets bijhouden</h2>
+        <h2>Track sets</h2>
         <div class="side-counters" id="singleCounters">
-          <button class="side-add" id="addLeft" type="button"><span>Links</span><strong id="leftCount">0</strong><em>+ set</em></button>
-          <button class="side-add" id="addRight" type="button"><span>Rechts</span><strong id="rightCount">0</strong><em>+ set</em></button>
+          <button class="side-add" id="addLeft" type="button"><span>Left</span><strong id="leftCount">0</strong><em>+ set</em></button>
+          <button class="side-add" id="addRight" type="button"><span>Right</span><strong id="rightCount">0</strong><em>+ set</em></button>
         </div>
-        <button class="side-add wide hidden" id="addDouble" type="button"><span>Dubbele kettlebells</span><strong id="doubleCount">0</strong><em>+ set</em></button>
-        <div class="set-summary"><div class="set-value"><strong><span id="setCount">0</span> totaal</strong><span id="setTarget">sets vrij</span></div><button class="undo-btn" id="undoSet" type="button">Laatste ongedaan</button></div>
-        <div class="splits" id="splits" aria-label="Tussentijden"></div>
-        <div class="breath-check"><input id="breathOkay" type="checkbox" checked><label for="breathOkay">Alle reps technisch scherp, geen gemiste press en ademhaling herstelt vlot</label></div>
-        <div class="finish-rating"><label for="sessionRpe">Ervaren zwaarte bij afronden</label><select id="sessionRpe"><option value="1">1 · zeer licht</option><option value="2">2 · licht</option><option value="3" selected>3 · goed</option><option value="4">4 · zwaar maar scherp</option><option value="5">5 · te zwaar</option></select></div>
-        <button class="primary-btn wide" id="finishBtn" type="button" style="margin-top:14px">Sessie afronden</button>
+        <button class="side-add wide hidden" id="addDouble" type="button"><span>Double kettlebells</span><strong id="doubleCount">0</strong><em>+ set</em></button>
+        <div class="set-summary"><div class="set-value"><strong><span id="setCount">0</span> total</strong><span id="setTarget">open sets</span></div><button class="undo-btn" id="undoSet" type="button">Undo last</button></div>
+        <div class="splits" id="splits" aria-label="Split times"></div>
+        <div class="breath-check"><input id="breathOkay" type="checkbox" checked><label for="breathOkay">All reps crisp, no missed press, breathing recovers quickly</label></div>
+        <div class="finish-rating"><label for="sessionRpe">Session effort</label><select id="sessionRpe"><option value="1">1 · very easy</option><option value="2">2 · easy</option><option value="3" selected>3 · solid</option><option value="4">4 · hard but crisp</option><option value="5">5 · too hard</option></select></div>
+        <button class="primary-btn wide" id="finishBtn" type="button" style="margin-top:14px">Finish session</button>
       </article>
     </section>
 
     <section class="history-card" id="historySection">
-      <div class="history-head"><h2>Recente sessies</h2><button class="quiet-btn" id="exportBtn" type="button">Exporteer</button></div>
+      <div class="history-head"><h2>Recent sessions</h2><button class="quiet-btn" id="exportBtn" type="button">Export</button></div>
       <div class="history-list" id="historyList"></div>
     </section>
   </main>
@@ -259,28 +259,29 @@
   <dialog id="settingsDialog">
     <form class="modal-body" id="settingsForm">
       <div class="modal-head">
-        <div><h2>Jouw trainingsprofiel</h2><p>Eenmalig instellen. Alles blijft alleen in deze browser.</p></div>
-        <button class="icon-btn" id="closeSettings" type="button" aria-label="Sluiten">×</button>
+        <div><h2>Training profile</h2><p>Set once. Data stays in this browser.</p></div>
+        <button class="icon-btn" id="closeSettings" type="button" aria-label="Close">×</button>
       </div>
       <div class="form-grid">
-        <div class="field full"><label for="weights">Beschikbare kettlebells in kg, licht naar zwaar</label><input id="weights" name="weights" value="16, 20, 24" inputmode="decimal" required></div>
-        <div class="field"><label for="mediumWeight">Je technische 5-6RM pressgewicht</label><select id="mediumWeight" name="mediumWeight"></select></div>
-        <div class="field"><label for="daysPerWeek">Iron Cardio-dagen per week</label><select id="daysPerWeek" name="daysPerWeek"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div class="field full"><label for="weights">Available kettlebells in kg, light to heavy</label><input id="weights" name="weights" value="16, 20, 24, 28, 32" inputmode="decimal" required></div>
+        <div class="field"><label for="mediumWeight">Strict press reference bell (kg)</label><input id="mediumWeight" name="mediumWeight" type="number" min="1" step="1" value="28" required></div>
+        <div class="field"><label for="pressReps">Technically crisp reps with that bell</label><input id="pressReps" name="pressReps" type="number" min="1" max="20" value="8" required></div>
+        <div class="field"><label for="maxMinutes">Maximum session duration</label><select id="maxMinutes" name="maxMinutes"><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30" selected>30 minutes</option><option value="40">40 minutes</option><option value="50">50 minutes</option></select></div>
+        <div class="field full"><label for="goal">Training emphasis</label><select id="goal" name="goal"><option value="balanced" selected>Balanced</option><option value="strength">Strength / press</option><option value="endurance">General endurance</option><option value="skill">Skill / variety</option></select></div>
         <div class="field full">
-          <span class="group-label">Beschikbare vaardigheden en materiaal</span>
+          <span class="group-label">Available skills and equipment</span>
           <div class="check-grid">
             <label class="check"><input type="checkbox" name="clean" checked> Clean</label>
             <label class="check"><input type="checkbox" name="snatch" checked> Snatch</label>
-            <label class="check"><input type="checkbox" name="double"> Dubbele kettlebells</label>
-            <label class="check"><input type="checkbox" name="pullup"> Pull-upstang</label>
+            <label class="check"><input type="checkbox" name="double"> Double kettlebells</label>
+            <label class="check"><input type="checkbox" name="pullup"> Pull-up bar</label>
             <label class="check"><input type="checkbox" name="lunge" checked> Lunge</label>
-            <label class="check"><input type="checkbox" name="advanced"> Geavanceerde variaties</label>
           </div>
         </div>
-        <div class="field full"><label class="check"><input type="checkbox" name="allowHigherReps" checked> Meer dan 5 reps toestaan wanneer de generator dit verantwoordt</label></div>
+        <div class="field full"><label class="check"><input type="checkbox" name="allowHigherReps" checked> Allow more than 5 reps when justified</label></div>
       </div>
-      <p class="fineprint">Gebruik alleen bewegingen die je technisch beheerst. Stop bij techniekverlies, pijn of onvoldoende herstel. Deze app vervangt geen coach of medisch advies.</p>
-      <div class="modal-actions"><button class="danger-btn" id="clearData" type="button">Wis gegevens</button><button class="primary-btn" type="submit">Opslaan en genereren</button></div>
+      <p class="fineprint">Use only skills you own. Stop for pain or loss of technique. This app does not replace coaching or medical advice.</p>
+      <div class="modal-actions"><button class="danger-btn" id="clearData" type="button">Clear data</button><button class="primary-btn" type="submit">Save and generate</button></div>
     </form>
   </dialog>
 
@@ -291,12 +292,13 @@
       "use strict";
 
       const STORE = "iron-cardio-dagtraining-v1";
-      const readinessLabels = ["", "Zwaar / vermoeid", "Onder gemiddeld", "Normaal", "Goed", "Uitstekend"];
+      const readinessLabels = ["", "Heavy / fatigued", "Below average", "Normal", "Good", "Excellent"];
       const state = {
         profile: null,
         history: [],
         progression: {},
         plan: null,
+        needsProfileUpgrade: false,
         counts: { left: 0, right: 0, double: 0 },
         setOrder: [],
         splits: [],
@@ -318,7 +320,8 @@
         breathOkay: $("breathOkay"), sessionRpe: $("sessionRpe"), finishBtn: $("finishBtn"), historyList: $("historyList"),
         historySection: $("historySection"), historyJump: $("historyJump"), exportBtn: $("exportBtn"), settingsBtn: $("settingsBtn"),
         settingsDialog: $("settingsDialog"), settingsForm: $("settingsForm"), closeSettings: $("closeSettings"),
-        weights: $("weights"), mediumWeight: $("mediumWeight"), clearData: $("clearData"), toast: $("toast")
+        weights: $("weights"), mediumWeight: $("mediumWeight"), pressReps: $("pressReps"),
+        maxMinutes: $("maxMinutes"), goal: $("goal"), clearData: $("clearData"), toast: $("toast")
       };
 
       function localDateKey(date = new Date()) {
@@ -354,7 +357,8 @@
         try {
           const data = JSON.parse(localStorage.getItem(STORE) || "null");
           if (data) {
-            state.profile = data.profile || null;
+            state.needsProfileUpgrade = !!data.profile && (data.profile.pressReps == null || data.profile.maxMinutes == null || data.profile.goal == null);
+            state.profile = data.profile ? { ...defaultProfile(), ...data.profile } : null;
             state.history = Array.isArray(data.history) ? data.history : [];
             state.progression = data.progression || {};
             state.plan = data.plan || null;
@@ -381,32 +385,34 @@
       }
 
       function rebuildWeightOptions(selected) {
-        const weights = parseWeights(els.weights.value);
-        els.mediumWeight.innerHTML = weights.map(w => `<option value="${w}" ${Number(selected) === w ? "selected" : ""}>${w} kg</option>`).join("");
+        if (selected != null && selected !== "") els.mediumWeight.value = Number(selected);
       }
 
       function defaultProfile() {
-        return { weights: [16,20,24], mediumWeight: 20, daysPerWeek: 3, clean: true, snatch: true, double: false, pullup: false, lunge: true, advanced: false, allowHigherReps: true };
+        return { weights:[16,20,24,28,32], mediumWeight:28, pressReps:8, maxMinutes:30, goal:"balanced", clean:true, snatch:true, double:false, pullup:false, lunge:true, allowHigherReps:true };
       }
 
       function fillSettings() {
         const p = state.profile || defaultProfile();
         els.weights.value = p.weights.join(", ");
         rebuildWeightOptions(p.mediumWeight);
-        els.settingsForm.daysPerWeek.value = String(p.daysPerWeek);
-        ["clean","snatch","double","pullup","lunge","advanced","allowHigherReps"].forEach(k => { els.settingsForm.elements[k].checked = !!p[k]; });
+        els.pressReps.value = p.pressReps || 6;
+        els.maxMinutes.value = String(p.maxMinutes || 30);
+        els.goal.value = p.goal || "balanced";
+        ["clean","snatch","double","pullup","lunge","allowHigherReps"].forEach(k => { els.settingsForm.elements[k].checked = !!p[k]; });
       }
 
       function readProfile() {
         const weights = parseWeights(els.weights.value);
-        if (!weights.length) throw new Error("Voer minimaal één kettlebellgewicht in.");
+        if (!weights.length) throw new Error("Enter at least one kettlebell weight.");
         let mediumWeight = Number(els.mediumWeight.value);
-        if (!weights.includes(mediumWeight)) mediumWeight = weights[Math.floor(weights.length / 2)];
+        if (!weights.includes(mediumWeight)) throw new Error("Reference bell must also be listed under available kettlebells.");
         return {
-          weights, mediumWeight, daysPerWeek: Number(els.settingsForm.daysPerWeek.value),
+          weights, mediumWeight, pressReps:clamp(Number(els.pressReps.value),1,20),
+          maxMinutes:Number(els.maxMinutes.value), goal:els.goal.value,
           clean: els.settingsForm.clean.checked, snatch: els.settingsForm.snatch.checked,
           double: els.settingsForm.double.checked, pullup: els.settingsForm.pullup.checked,
-          lunge: els.settingsForm.lunge.checked, advanced: els.settingsForm.advanced.checked,
+          lunge: els.settingsForm.lunge.checked,
           allowHigherReps: els.settingsForm.allowHigherReps.checked
         };
       }
@@ -441,11 +447,11 @@
         const list = [
           { id:"classic", name:"Classic", level:"easy", mainstay:true },
           { id:"traveling", name:"Traveling 2s", level:"medium", mainstay:true },
-          { id:"pressLadder", name:"Pressladder", level:"hard", rare:true },
-          { id:"squatLadder", name:"Squatladder", level:"hard", rare:true },
+          { id:"pressLadder", name:"Press ladder", level:"hard", rare:true },
+          { id:"squatLadder", name:"Squat ladder", level:"hard", rare:true },
           { id:"moving", name:"Moving target", level:"medium", rare:true },
-          { id:"weightLadder", name:"Gewichtsladder", level:"medium", needsWeights:3 },
-          { id:"alternating", name:"Afwisselende gewichten", level:"medium", needsWeights:2 }
+          { id:"weightLadder", name:"Weight ladder", level:"medium", needsWeights:3 },
+          { id:"alternating", name:"Alternating weights", level:"medium", needsWeights:2 }
         ];
         if (profile.lunge) list.push({ id:"lungeKneel", name:"Lunge + half-kneeling press", level:"medium", mainstay:true });
         if (profile.double) list.push({ id:"double", name:"Double kettlebell", level:"hard", isDouble:true });
@@ -463,7 +469,14 @@
         variants = variants.filter(v => !v.rare || !lastEight.some(h => h.variantId === v.id));
         if (!variants.length) variants = availableVariants(profile).filter(v => v.id !== lastId);
         const overdue = variants.find(v => v.mainstay && !recent.slice(0,5).some(h => h.variantId === v.id));
-        return overdue && random() < .62 ? overdue : pick(variants, random);
+        if (overdue && random() < .52) return overdue;
+        const preferred = {
+          strength:["pressLadder","weightLadder","alternating","classic"],
+          endurance:["traveling","classic","double"],
+          skill:["moving","traveling","lungeKneel"]
+        }[profile.goal] || [];
+        const goalOptions = variants.filter(v => preferred.includes(v.id));
+        return goalOptions.length && random() < .58 ? pick(goalOptions, random) : pick(variants, random);
       }
 
       function chooseAddons(profile, variant, effort, random) {
@@ -473,6 +486,13 @@
         if (profile.pullup) candidates.push("pullup");
         if (!["pressLadder","moving","double"].includes(variant.id)) candidates.push("extraPress");
         if (!candidates.length) return [];
+        const preferred = profile.goal === "strength" ? "extraPress" : profile.goal === "endurance" ? "snatch" : null;
+        if (preferred && candidates.includes(preferred) && random() < .65) {
+          const result = [preferred];
+          const remainder = candidates.filter(x => x !== preferred);
+          if (effort === "hard" && remainder.length && random() < .34) result.push(pick(remainder, random));
+          return result.sort();
+        }
         const desired = effort === "hard" && candidates.length > 1 && random() < .42 ? 2 : (random() < .62 ? 1 : 0);
         const result = [];
         while (result.length < desired && candidates.length) result.push(candidates.splice(Math.floor(random()*candidates.length),1)[0]);
@@ -485,14 +505,21 @@
       }
 
       function chooseDensity(effort, readiness, variant, addons, random) {
-        const benchmark = variant.id === "classic" && addons.length === 0 && readiness >= 3 && effort !== "easy" && random() < .40;
+        const maxMinutes = state.profile.maxMinutes || 30;
+        const benchmark = maxMinutes >= 30 && variant.id === "classic" && addons.length === 0 && readiness >= 3 && effort !== "easy" && random() < .40;
         if (benchmark) return { mode:"time", value:30, benchmark:true };
-        const mode = random() < .55 ? "time" : "work";
+        const mode = state.profile.goal === "endurance" ? (random() < .72 ? "time" : "work") : (random() < .55 ? "time" : "work");
         const options = {
           easy: mode === "time" ? [12,15,20] : [20,24,30],
           medium: mode === "time" ? [20,25,30] : [30,36,40],
           hard: mode === "time" ? [25,30,35] : [36,40,50]
         };
+        if (mode === "time") {
+          for (const key of Object.keys(options)) {
+            options[key] = options[key].filter(value => value <= maxMinutes);
+            if (!options[key].length) options[key] = [maxMinutes];
+          }
+        }
         if (mode === "work" && effort === "hard" && eligibleForSixty(variant.id)) options.hard.push(60);
         let value = pick(options[effort], random);
         if (readiness <= 2) value = options.easy[0];
@@ -524,7 +551,7 @@
       function buildSequence(variant, addons, profile, effort, load, readiness, random, density) {
         const clean = profile.clean ? "Clean" : "Cheat clean";
         let moves = [];
-        let sideNote = "Tel iedere zijde apart. Wissel links en rechts af met voldoende rust en fast & loose.";
+        let sideNote = "Count each side separately. Alternate left and right with enough rest and fast & loose.";
         let cycle = null;
         let higherRepReason = null;
 
@@ -533,36 +560,36 @@
           case "traveling":
             cycle = ["Clean ×2", "Press ×2", "Squat ×2"];
             moves = [movement(clean,2), movement("Military press"), movement("Front squat")];
-            sideNote = `Verplaats de dubbele rep per set: ${cycle.join(" → ")}. Tel links en rechts afzonderlijk.`;
+            sideNote = `Move the double rep each set: ${cycle.join(" → ")}. Count left and right separately.`;
             break;
           case "pressLadder":
             moves = [movement(clean), movement("Military press","1 → 2 → 3"), movement("Front squat")];
-            sideNote = "Voltooi iedere laddersport links en rechts en begin opnieuw bij één.";
+            sideNote = "Complete each ladder rung left and right, then return to one.";
             break;
           case "squatLadder":
             moves = [movement(clean), movement("Military press"), movement("Front squat","1 → 2 → 3")];
-            sideNote = "Voltooi iedere laddersport links en rechts en begin opnieuw bij één.";
+            sideNote = "Complete each ladder rung left and right, then return to one.";
             break;
           case "moving":
             cycle = ["Press 1-2-3", "Clean 1-2-3", "Squat 1-2-3"];
             moves = [movement(clean,"1 → 2 → 3"), movement("Military press"), movement("Front squat")];
-            sideNote = "Ladder achtereenvolgens press, clean en squat. Rond elke sport links en rechts af.";
+            sideNote = "Ladder press, clean, then squat. Complete each rung left and right.";
             break;
           case "weightLadder":
             moves = [movement(clean), movement("Military press"), movement("Front squat")];
-            sideNote = `Doorloop ${load.label}; links en rechts per gewicht. Herhaal zonder de klok te jagen.`;
+            sideNote = `Cycle through ${load.label}; left and right at each weight. Do not chase the clock.`;
             break;
           case "alternating":
             moves = [movement(clean), movement("Military press"), movement("Front squat")];
-            sideNote = `Wissel ${load.label} per links-rechts-paar. Houd de uitvoering bij beide gewichten gelijk.`;
+            sideNote = `Alternate ${load.label} by left-right pair. Keep quality equal at both weights.`;
             break;
           case "double":
             moves = [movement("Double clean"), movement("Double press"), movement("Double front squat")];
-            sideNote = "Tel iedere bilaterale uitvoering als één set en neem merkbaar meer rust dan bij één bell.";
+            sideNote = "Count each bilateral effort as one set. Rest more than with a single bell.";
             break;
           case "lungeKneel":
-            moves = [movement(clean), movement("Reverse lunge naar half-kneeling"), movement("Half-kneeling press"), movement("Sta gecontroleerd op")];
-            sideNote = "Tel iedere zijde apart. Houd de overgang rustig en stabiel en wissel links en rechts af.";
+            moves = [movement(clean), movement("Reverse lunge to half-kneeling"), movement("Half-kneeling press"), movement("Stand with control")];
+            sideNote = "Count each side separately. Keep the transition controlled and alternate left and right.";
             break;
         }
 
@@ -573,19 +600,19 @@
         if (addons.includes("snatch") && !moves.some(m => m.name.includes("Snatch"))) moves.push(movement("Snatch"));
         if (addons.includes("pullup")) {
           moves.push(movement("Pull-up", pick([1,2,3], random)));
-          sideNote += " Doe de pull-up(s) na een volledig links-rechts-paar; beide zijden blijven twee kettlebellsets.";
+          sideNote += " Do the pull-up(s) after a complete left-right pair; the two sides remain two kettlebell sets.";
         }
 
         const recent = recentCompleted();
-        const higherAllowed = profile.allowHigherReps && readiness === 5 && effort !== "hard" && load.tier === "light" &&
+        const higherAllowed = profile.allowHigherReps && profile.pressReps >= 7 && readiness === 5 && effort !== "hard" && load.tier === "light" &&
           addons.length === 0 && ["classic","lungeKneel"].includes(variant.id) && !recent.slice(0,2).some(h => h.higherReps);
         if (higherAllowed && random() < .34) {
           const focus = variant.id === "classic" ? pick(["Military press","Front squat"], random) : "Half-kneeling press";
           const target = moves.find(m => m.name === focus);
           if (target) {
-            target.reps = pick([6,7], random);
+            target.reps = pick([6, Math.min(8, profile.pressReps)], random);
             density.value = density.mode === "time" ? Math.min(density.value, 15) : Math.min(density.value, 20);
-            higherRepReason = `${target.reps} reps: lichte bell, uitstekende dagvorm, één focusbeweging en verlaagd totaalvolume.`;
+            higherRepReason = `${target.reps} reps: light bell, excellent readiness, one focus lift, and reduced total volume.`;
           }
         }
 
@@ -613,15 +640,15 @@
         const load = chooseLoad(state.profile, effort, variant, addons, density, random);
         const built = buildSequence(variant, addons, state.profile, effort, load, readiness, random, density);
         const repMath = estimateReps(built.moves, density, variant);
-        const effortNl = { easy:"Licht", medium:"Middel", hard:"Zwaar" }[effort];
-        const densityLabel = density.mode === "time" ? `${density.value} minuten` : `${density.value} sets`;
+        const effortNl = { easy:"Easy", medium:"Medium", hard:"Hard" }[effort];
+        const densityLabel = density.mode === "time" ? `${density.value} minutes` : `${density.value} sets`;
         const sessionKey = structuralKey(variant, addons);
         const comparisonKey = `${sessionKey}|${load.label}|${density.mode}:${density.value}`;
         const reasons = [];
         const last = recentCompleted()[0];
-        if (last && (last.effort === "hard" || last.sessionRpe === 5 || last.breathOkay === false)) reasons.push("Hersteldag na een zware of aangepaste sessie.");
-        else if (readiness <= 2) reasons.push("Dagvorm verlaagt belasting en volume.");
-        if (density.benchmark) reasons.push("Dit is een 30-minuten-ijksessie: 30 links + 30 rechts kan een bell-up verdienen.");
+        if (last && (last.effort === "hard" || last.sessionRpe === 5 || last.breathOkay === false)) reasons.push("Recovery day after a hard or modified session.");
+        else if (readiness <= 2) reasons.push("Readiness reduces load and volume.");
+        if (density.benchmark) reasons.push("30-minute benchmark: 30 left + 30 right can earn a bell-up.");
         if (built.higherRepReason) reasons.push(built.higherRepReason);
 
         state.plan = {
@@ -639,7 +666,7 @@
         resetTimer();
         save();
         renderPlan();
-        notify("Training voor vandaag gemaakt");
+        notify("Today's session is ready");
       }
 
       function renderPlan() {
@@ -647,29 +674,29 @@
         if (!p) return;
         els.sessionLabels.innerHTML = [
           `<span class="pill acid">${escapeHtml(p.effortNl)}</span>`,
-          `<span class="pill">${p.density.mode === "time" ? "Tijd gestuurd" : "Werk gestuurd"}</span>`,
-          p.density.benchmark ? '<span class="pill">Bell-up ijkpunt</span>' : "",
-          `<span class="pill">${escapeHtml(["ladder","alternating"].includes(p.load.tier) ? p.load.tier === "ladder" ? "Gewichtsladder" : "Wisselgewicht" : p.load.tier === "light" ? "Licht gewicht" : p.load.tier === "heavy" ? "Zwaar gewicht" : "Middelgewicht")}</span>`
+          `<span class="pill">${p.density.mode === "time" ? "Time constrained" : "Work constrained"}</span>`,
+          p.density.benchmark ? '<span class="pill">Bell-up benchmark</span>' : "",
+          `<span class="pill">${escapeHtml(["ladder","alternating"].includes(p.load.tier) ? p.load.tier === "ladder" ? "Weight ladder" : "Alternating load" : p.load.tier === "light" ? "Light load" : p.load.tier === "heavy" ? "Heavy load" : "Medium load")}</span>`
         ].join("");
         els.sessionTitle.textContent = p.variantName;
         els.sessionSub.textContent = `${p.load.label} · ${p.densityLabel}`;
         els.sequence.innerHTML = p.moves.map((m,i) => `<div class="move-row"><span class="move-no">${String(i+1).padStart(2,"0")}</span><span class="move-name">${escapeHtml(m.name)}</span><span class="move-reps">× ${escapeHtml(m.reps)}</span></div>`).join("");
         els.sideNote.textContent = p.sideNote;
         els.sessionMetrics.innerHTML = [
-          ["Belasting", p.load.label],
-          [p.density.mode === "time" ? "Tijdsdoel" : "Werkdoel", p.densityLabel]
+          ["Load", p.load.label],
+          [p.density.mode === "time" ? "Time" : "Work", p.densityLabel]
         ].map(([k,v]) => `<div class="metric"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join("");
         els.reasons.innerHTML = p.reasons.map((r,i) => `<span class="reason ${p.higherReps && i === p.reasons.length-1 ? "override" : ""}">${escapeHtml(r)}</span>`).join("");
         els.whyCard.classList.toggle("hidden", p.reasons.length === 0);
-        els.setTarget.textContent = p.density.mode === "work" ? `doel ${p.density.value} sets` : "sets vrij binnen de tijd";
+        els.setTarget.textContent = p.density.mode === "work" ? `target ${p.density.value} sets` : "open sets within the time";
         els.singleCounters.classList.toggle("hidden", !!p.isDouble);
         els.addDouble.classList.toggle("hidden", !p.isDouble);
         els.finishBtn.disabled = !!p.completed;
-        els.finishBtn.textContent = p.completed ? "Vandaag voltooid" : "Sessie afronden";
+        els.finishBtn.textContent = p.completed ? "Completed today" : "Finish session";
         state.timerInitial = p.density.mode === "time" ? p.density.value * 60 : 0;
         if (p.completed) state.timerSeconds = p.density.mode === "time" ? Math.max(0, state.timerInitial - (p.elapsed || 0)) : (p.elapsed || 0);
         else if (!state.timerRunning) state.timerSeconds = state.timerInitial;
-        els.timerMeta.textContent = p.density.mode === "time" ? "Timer loopt terug. De app bewaart iedere 10 sets automatisch." : "Timer loopt op. Neem de rust die je nodig hebt.";
+        els.timerMeta.textContent = p.density.mode === "time" ? "Counts down. Splits save every 10 sets." : "Counts up. Take the rest you need.";
         renderCounters();
         renderTimer();
       }
@@ -679,14 +706,14 @@
         const m = Math.floor(seconds / 60);
         const s = seconds % 60;
         els.timerDisplay.textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
-        els.timerToggle.textContent = state.timerRunning ? "Pauze" : (state.timerSeconds === state.timerInitial ? "Start" : "Verder");
+        els.timerToggle.textContent = state.timerRunning ? "Pause" : (state.timerSeconds === state.timerInitial ? "Start" : "Resume");
       }
 
       function tick() {
         if (!state.plan) return;
         if (state.plan.density.mode === "time") {
           state.timerSeconds = Math.max(0, state.timerSeconds - 1);
-          if (state.timerSeconds === 0) { stopTimer(); notify("Tijd. Rond je huidige set technisch af."); }
+          if (state.timerSeconds === 0) { stopTimer(); notify("Time. Finish the current set with quality."); }
         } else state.timerSeconds += 1;
         renderTimer();
       }
@@ -719,7 +746,7 @@
       }
 
       function renderSplits() {
-        els.splits.innerHTML = state.splits.length ? state.splits.map(s => `<span class="split">${s.set} · ${formatTime(s.elapsed)}</span>`).join("") : '<span class="empty" style="padding:0">Splits verschijnen bij 10, 20, 30…</span>';
+        els.splits.innerHTML = state.splits.length ? state.splits.map(s => `<span class="split">${s.set} · ${formatTime(s.elapsed)}</span>`).join("") : '<span class="empty" style="padding:0">Splits appear at 10, 20, 30…</span>';
       }
 
       function renderCounters() {
@@ -740,7 +767,7 @@
         const total = totalSets();
         if (total % 10 === 0) {
           state.splits.push({ set:total, elapsed:elapsedNow(), left:state.counts.left, right:state.counts.right, double:state.counts.double });
-          notify(`${total} sets · split ${formatTime(elapsedNow())} · check techniek`);
+          notify(`${total} sets · split ${formatTime(elapsedNow())} · check quality`);
         }
         renderCounters();
         save();
@@ -761,9 +788,9 @@
         const previous = state.history.find(h => h.comparisonKey === entry.comparisonKey && h.breathOkay !== false && (h.sessionRpe || 3) <= 4 && h.balanced !== false);
         let message = "";
         if (quality && previous) {
-          if (entry.density.mode === "time" && entry.sets > (previous.sets || 0)) message = `Progressie · +${entry.sets - previous.sets} sets`;
-          if (entry.density.mode === "work" && entry.elapsed > 0 && previous.elapsed > entry.elapsed) message = `Progressie · ${formatTime(previous.elapsed - entry.elapsed)} sneller`;
-          if (!message && entry.sets === previous.sets && entry.sessionRpe < (previous.sessionRpe || 3)) message = "Progressie · lagere zwaarte";
+          if (entry.density.mode === "time" && entry.sets > (previous.sets || 0)) message = `Progress · +${entry.sets - previous.sets} sets`;
+          if (entry.density.mode === "work" && entry.elapsed > 0 && previous.elapsed > entry.elapsed) message = `Progress · ${formatTime(previous.elapsed - entry.elapsed)} faster`;
+          if (!message && entry.sets === previous.sets && entry.sessionRpe < (previous.sessionRpe || 3)) message = "Progress · lower effort";
         }
 
         const exactBellTest = entry.variantId === "classic" && (!entry.addons || entry.addons.length === 0) && !entry.isDouble &&
@@ -778,17 +805,17 @@
             message = `Bell-up · ${entry.load.kg} → ${next} kg`;
           } else {
             entry.bellUp = { earned:true, fromKg:entry.load.kg, toKg:null };
-            message = "Bell-up-norm · zwaarste bell gehaald";
+            message = "Bell-up standard · heaviest bell reached";
           }
         }
-        if (!quality) message = "Geen opschaling · kwaliteit/herstel";
+        if (!quality) message = "No progression · quality/recovery";
         return message;
       }
 
       function finishSession() {
         if (!state.plan) return;
-        if (state.plan.completed) return notify("De training van vandaag staat al in je logboek.");
-        if (totalSets() === 0) return notify("Nog geen sets om op te slaan.");
+        if (state.plan.completed) return notify("Today's session is already saved.");
+        if (totalSets() === 0) return notify("No sets to save yet.");
         const elapsed = elapsedNow();
         const sessionRpe = Number(els.sessionRpe.value);
         const balanced = state.plan.isDouble || Math.abs(state.counts.left - state.counts.right) <= 1;
@@ -805,16 +832,16 @@
         save();
         renderPlan();
         renderHistory();
-        if (!balanced) notify("Opgeslagen, maar links/rechts was niet in balans; geen progressie toegekend.");
-        else notify(entry.progressMessage || "Sessie opgeslagen. Sterk werk.");
+        if (!balanced) notify("Saved, but left/right was unbalanced; no progress awarded.");
+        else notify(entry.progressMessage || "Session saved.");
       }
 
       function renderHistory() {
         const items = state.history.slice(0,10);
-        if (!items.length) { els.historyList.innerHTML = '<div class="empty">Je afgeronde sessies verschijnen hier. De generator vergelijkt alleen identieke sessiehandtekeningen.</div>'; return; }
+        if (!items.length) { els.historyList.innerHTML = '<div class="empty">Completed sessions appear here. Only identical sessions are compared.</div>'; return; }
         els.historyList.innerHTML = items.map(h => {
           const date = new Date(h.completedAt || h.createdAt);
-          const dateLabel = date.toLocaleDateString("nl-NL", { day:"2-digit", month:"short" });
+          const dateLabel = date.toLocaleDateString("en-GB", { day:"2-digit", month:"short" });
           const countLabel = h.isDouble ? `${h.doubleSets ?? h.sets ?? 0} sets` : h.leftSets != null ? `${h.sets} sets (${h.leftSets}L/${h.rightSets}R)` : `${h.sets || 0} sets`;
           const badge = h.progressMessage ? `<span class="progress-badge ${h.bellUp?.earned ? "bell" : ""}">${escapeHtml(h.progressMessage)}</span>` : "";
           return `<div class="history-item"><div class="history-date">${escapeHtml(dateLabel)}</div><div class="history-main"><strong>${escapeHtml(h.variantName)}</strong><span>${escapeHtml(h.load.label)} · ${escapeHtml(h.effortNl)}</span>${badge}</div><div class="history-stat">${escapeHtml(countLabel)} · ${formatTime(h.elapsed)}</div></div>`;
@@ -825,7 +852,7 @@
         const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), profile:state.profile, history:state.history }, null, 2)], {type:"application/json"});
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a"); a.href = url; a.download = `iron-cardio-log-${localDateKey()}.json`; a.click();
-        URL.revokeObjectURL(url); notify("Logboek geëxporteerd");
+        URL.revokeObjectURL(url); notify("History exported");
       }
 
       function initEvents() {
@@ -836,12 +863,12 @@
         els.weights.addEventListener("change", () => rebuildWeightOptions(state.profile?.mediumWeight));
         els.settingsForm.addEventListener("submit", (event) => {
           event.preventDefault();
-          try { state.profile = readProfile(); state.plan = null; save(); els.settingsDialog.close(); generatePlan(true); }
+          try { state.profile = readProfile(); state.needsProfileUpgrade = false; state.plan = null; save(); els.settingsDialog.close(); generatePlan(true); }
           catch (error) { notify(error.message); }
         });
         els.clearData.addEventListener("click", () => {
-          if (!window.confirm("Profiel en volledig logboek wissen?")) return;
-          localStorage.removeItem(STORE); state.profile = null; state.history = []; state.plan = null; fillSettings(); renderHistory(); notify("Gegevens gewist");
+          if (!window.confirm("Clear profile and all history?")) return;
+          localStorage.removeItem(STORE); state.profile = null; state.history = []; state.plan = null; fillSettings(); renderHistory(); notify("Data cleared");
         });
         els.timerToggle.addEventListener("click", toggleTimer);
         els.timerReset.addEventListener("click", resetTimer);
@@ -862,10 +889,10 @@
 
       function init() {
         load();
-        els.todayLabel.textContent = new Date().toLocaleDateString("nl-NL", { weekday:"long", day:"numeric", month:"long" });
+        els.todayLabel.textContent = new Date().toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
         els.readinessOutput.textContent = readinessLabels[Number(els.readiness.value)];
         initEvents(); renderHistory();
-        if (!state.profile) { fillSettings(); els.settingsDialog.showModal(); }
+        if (!state.profile || state.needsProfileUpgrade) { fillSettings(); els.settingsDialog.showModal(); }
         else {
           const todayPlan = state.plan?.date === localDateKey();
           if (todayPlan && state.plan.schemaVersion === 2) renderPlan(); else generatePlan(true);
