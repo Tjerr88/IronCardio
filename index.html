@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10130f">
+  <title>Iron Cardio - Dagtraining</title>
+  <style>
+    :root {
+      --ink: #171a15;
+      --muted: #687064;
+      --paper: #f4f0e7;
+      --card: #fffdf8;
+      --line: #d9d4c9;
+      --acid: #d8ff3e;
+      --acid-dark: #a9ce15;
+      --forest: #263c2e;
+      --rust: #d46139;
+      --shadow: 0 16px 50px rgba(25, 31, 22, .10);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 88% 5%, rgba(216,255,62,.20), transparent 24rem),
+        linear-gradient(180deg, #f8f5ed 0%, var(--paper) 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+
+    button, input, select { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 24px 0 64px; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      margin-bottom: 42px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      color: #10130f; background: var(--acid); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+    }
+    .top-actions { display: flex; gap: 8px; }
+
+    .icon-btn, .quiet-btn, .primary-btn, .danger-btn {
+      border: 0; cursor: pointer; font-weight: 800; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .icon-btn:active, .quiet-btn:active, .primary-btn:active, .danger-btn:active { transform: translateY(1px); }
+    .icon-btn { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.72); color: var(--ink); border: 1px solid var(--line); }
+    .quiet-btn { padding: 11px 15px; border-radius: 999px; background: #ebe7dc; color: var(--ink); }
+    .primary-btn { padding: 13px 18px; border-radius: 14px; background: var(--acid); color: #11140f; box-shadow: 0 5px 0 var(--acid-dark); }
+    .primary-btn:hover { box-shadow: 0 3px 0 var(--acid-dark); transform: translateY(2px); }
+    .primary-btn.dark { background: var(--ink); color: white; box-shadow: 0 5px 0 #000; }
+    .danger-btn { padding: 11px 15px; border-radius: 12px; background: #ffe4db; color: #8d3217; }
+    .wide { width: 100%; }
+
+    .hero { margin-bottom: 24px; }
+    .eyebrow { color: var(--forest); font-size: .77rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 8px 0 10px; max-width: 850px; font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: .91; letter-spacing: -.075em; }
+    .hero p { max-width: 600px; color: var(--muted); font-size: 1.05rem; }
+
+    .readiness-card {
+      display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end;
+      padding: 20px; margin: 28px 0 20px; background: rgba(255,255,255,.55); border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    .readiness-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .readiness-head strong { font-size: 1rem; }
+    .readiness-output { font-size: .85rem; color: var(--forest); font-weight: 900; }
+    input[type="range"] { width: 100%; accent-color: var(--forest); }
+
+    .session-card {
+      position: relative; overflow: hidden; background: var(--ink); color: white; border-radius: 30px;
+      box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .session-card::after {
+      content: ""; position: absolute; width: 320px; height: 320px; right: -120px; top: -140px;
+      border: 60px solid rgba(216,255,62,.11); border-radius: 50%; pointer-events: none;
+    }
+    .session-top { position: relative; z-index: 1; padding: 28px 28px 20px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .session-labels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 999px; background: rgba(255,255,255,.1); color: #eef2e9; font-size: .76rem; font-weight: 850; }
+    .pill.acid { background: var(--acid); color: var(--ink); }
+    .session-title { margin: 0; max-width: 760px; font-size: clamp(2rem, 6vw, 4.5rem); line-height: .97; letter-spacing: -.055em; }
+    .session-sub { margin: 13px 0 0; color: #afb8ad; }
+
+    .prescription { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(230px, .5fr); gap: 24px; padding: 28px; }
+    .sequence { display: grid; gap: 9px; }
+    .move-row {
+      display: grid; grid-template-columns: 42px 1fr auto; gap: 12px; align-items: center;
+      padding: 12px 14px; background: rgba(255,255,255,.065); border: 1px solid rgba(255,255,255,.08); border-radius: 14px;
+    }
+    .move-no { color: var(--acid); font-weight: 950; font-variant-numeric: tabular-nums; }
+    .move-name { font-weight: 800; }
+    .move-reps { color: #c8d0c5; font-size: .88rem; font-weight: 800; }
+    .side-note { margin-top: 12px; color: #aeb7ac; font-size: .84rem; }
+    .session-metrics { display: grid; align-content: start; gap: 10px; }
+    .metric { padding: 14px; background: #f7f3e9; color: var(--ink); border-radius: 15px; }
+    .metric span { display: block; color: var(--muted); font-size: .71rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+    .metric strong { display: block; margin-top: 2px; font-size: 1.25rem; letter-spacing: -.025em; }
+
+    .why-card, .control-card, .history-card {
+      padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 32px rgba(25,31,22,.05);
+    }
+    .why-card { margin-bottom: 18px; }
+    .why-card h2, .control-card h2, .history-card h2 { margin: 0 0 10px; font-size: 1.1rem; letter-spacing: -.025em; }
+    .reason-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .reason { padding: 8px 11px; border-radius: 10px; background: #f0ede5; color: #4f574d; font-size: .82rem; font-weight: 700; }
+    .reason.override { background: #fff0c5; color: #765300; border: 1px solid #ebce75; }
+
+    .controls-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .timer-display { font-size: clamp(3.7rem, 11vw, 7rem); font-weight: 950; line-height: 1; letter-spacing: -.075em; font-variant-numeric: tabular-nums; }
+    .timer-meta { color: var(--muted); font-size: .86rem; margin: 8px 0 20px; }
+    .timer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .side-counters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 10px; }
+    .side-add { min-height: 88px; border: 1px solid #d7d2c7; border-radius: 16px; background: #f0ede4; color: var(--ink); cursor: pointer; text-align: left; padding: 12px 14px; }
+    .side-add:hover { background: #e9f0df; border-color: #b9c7a9; }
+    .side-add span, .side-add em { display: block; color: var(--muted); font-size: .72rem; font-style: normal; font-weight: 850; }
+    .side-add strong { display: block; font-size: 2rem; line-height: 1.05; }
+    .set-summary { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 10px 2px 13px; }
+    .set-value strong { display: block; font-size: 1.35rem; line-height: 1; }
+    .set-value span { color: var(--muted); font-size: .75rem; font-weight: 800; }
+    .undo-btn { border: 0; border-radius: 999px; padding: 8px 12px; background: #e9e5dc; color: var(--muted); cursor: pointer; font-size: .76rem; font-weight: 850; }
+    .splits { display: flex; flex-wrap: wrap; gap: 6px; min-height: 25px; margin-bottom: 12px; }
+    .split { padding: 5px 8px; border-radius: 999px; background: #263c2e; color: #fff; font-size: .68rem; font-weight: 850; }
+    .breath-check { display: flex; gap: 10px; align-items: flex-start; padding: 12px; background: #edf4e8; border-radius: 14px; font-size: .85rem; color: #395038; }
+    .finish-rating { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 10px; }
+    .finish-rating label { color: var(--muted); font-size: .76rem; font-weight: 850; }
+    .finish-rating select { border: 1px solid #d4cfc4; border-radius: 10px; background: white; padding: 8px; }
+    .progress-badge { display: inline-flex; margin-top: 5px; padding: 3px 7px; border-radius: 999px; background: #e8f5c7; color: #45600a; font-size: .67rem; font-weight: 900; }
+    .progress-badge.bell { background: var(--acid); color: var(--ink); }
+
+    .history-card { margin-top: 18px; }
+    .history-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .history-list { display: grid; gap: 9px; margin-top: 14px; }
+    .history-item { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #e4e0d7; }
+    .history-date { color: var(--muted); font-size: .75rem; font-weight: 850; text-transform: uppercase; }
+    .history-main strong { display: block; font-size: .9rem; }
+    .history-main span, .history-stat { color: var(--muted); font-size: .78rem; }
+    .empty { color: var(--muted); font-size: .88rem; padding: 18px 0 4px; }
+
+    dialog { width: min(680px, calc(100% - 24px)); max-height: 90vh; overflow: auto; border: 0; border-radius: 26px; padding: 0; background: var(--card); box-shadow: 0 30px 100px rgba(0,0,0,.28); }
+    dialog::backdrop { background: rgba(11,14,10,.66); backdrop-filter: blur(5px); }
+    .modal-body { padding: 26px; }
+    .modal-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
+    .modal-head h2 { margin: 0; font-size: 1.8rem; letter-spacing: -.045em; }
+    .modal-head p { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label, .group-label { font-size: .77rem; font-weight: 900; color: #41483f; }
+    .field input, .field select { width: 100%; border: 1px solid #cdc9be; background: white; border-radius: 12px; padding: 12px; color: var(--ink); }
+    .check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .check { display: flex; gap: 9px; align-items: center; padding: 10px; border: 1px solid #ddd8cd; border-radius: 12px; font-size: .85rem; font-weight: 700; }
+    .check input { accent-color: var(--forest); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .fineprint { margin: 15px 0 0; color: var(--muted); font-size: .72rem; }
+    .hidden { display: none !important; }
+    .toast { position: fixed; left: 50%; bottom: 22px; z-index: 20; transform: translateX(-50%) translateY(90px); opacity: 0; padding: 11px 16px; border-radius: 999px; background: var(--ink); color: white; font-weight: 800; font-size: .82rem; transition: .25s ease; pointer-events: none; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 20px, 1120px); padding-top: 14px; }
+      .topbar { margin-bottom: 30px; }
+      .brand-text { display: none; }
+      .readiness-card, .prescription, .controls-grid { grid-template-columns: 1fr; }
+      .readiness-card { align-items: stretch; }
+      .readiness-card .primary-btn { width: 100%; }
+      .session-top, .prescription { padding: 21px; }
+      .session-card { border-radius: 23px; }
+      .move-row { grid-template-columns: 30px 1fr auto; padding: 11px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .history-item { grid-template-columns: 48px 1fr; }
+      .history-stat { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">IC</span><span class="brand-text">Dagtraining</span></div>
+      <div class="top-actions">
+        <button class="quiet-btn" id="historyJump" type="button">Logboek</button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Instellingen">⚙</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow" id="todayLabel">Vandaag</div>
+      <h1>Vandaag.</h1>
+    </section>
+
+    <section class="readiness-card" aria-labelledby="readinessTitle">
+      <div>
+        <div class="readiness-head"><strong id="readinessTitle">Hoe voelt je systeem?</strong><span class="readiness-output" id="readinessOutput">Normaal</span></div>
+        <input id="readiness" type="range" min="1" max="5" value="3" aria-label="Herstel vandaag">
+      </div>
+      <button class="primary-btn" id="generateBtn" type="button">Maak mijn training</button>
+    </section>
+
+    <section class="session-card" id="sessionCard" aria-live="polite">
+      <div class="session-top">
+        <div class="session-labels" id="sessionLabels"></div>
+        <h2 class="session-title" id="sessionTitle">Klaar om te genereren</h2>
+        <p class="session-sub" id="sessionSub">Vul eenmalig je kettlebells en bewegingsopties in.</p>
+      </div>
+      <div class="prescription">
+        <div>
+          <div class="sequence" id="sequence"></div>
+          <p class="side-note" id="sideNote"></p>
+        </div>
+        <div class="session-metrics" id="sessionMetrics"></div>
+      </div>
+    </section>
+
+    <section class="why-card hidden" id="whyCard">
+      <h2>Besluit</h2>
+      <div class="reason-list" id="reasons"></div>
+    </section>
+
+    <section class="controls-grid">
+      <article class="control-card">
+        <h2>Sessietimer</h2>
+        <div class="timer-display" id="timerDisplay">20:00</div>
+        <div class="timer-meta" id="timerMeta">Start rustig. Jaag niet op de klok.</div>
+        <div class="timer-actions">
+          <button class="primary-btn dark" id="timerToggle" type="button">Start</button>
+          <button class="quiet-btn" id="timerReset" type="button">Reset</button>
+        </div>
+      </article>
+
+      <article class="control-card">
+        <h2>Sets bijhouden</h2>
+        <div class="side-counters" id="singleCounters">
+          <button class="side-add" id="addLeft" type="button"><span>Links</span><strong id="leftCount">0</strong><em>+ set</em></button>
+          <button class="side-add" id="addRight" type="button"><span>Rechts</span><strong id="rightCount">0</strong><em>+ set</em></button>
+        </div>
+        <button class="side-add wide hidden" id="addDouble" type="button"><span>Dubbele kettlebells</span><strong id="doubleCount">0</strong><em>+ set</em></button>
+        <div class="set-summary"><div class="set-value"><strong><span id="setCount">0</span> totaal</strong><span id="setTarget">sets vrij</span></div><button class="undo-btn" id="undoSet" type="button">Laatste ongedaan</button></div>
+        <div class="splits" id="splits" aria-label="Tussentijden"></div>
+        <div class="breath-check"><input id="breathOkay" type="checkbox" checked><label for="breathOkay">Alle reps technisch scherp, geen gemiste press en ademhaling herstelt vlot</label></div>
+        <div class="finish-rating"><label for="sessionRpe">Ervaren zwaarte bij afronden</label><select id="sessionRpe"><option value="1">1 · zeer licht</option><option value="2">2 · licht</option><option value="3" selected>3 · goed</option><option value="4">4 · zwaar maar scherp</option><option value="5">5 · te zwaar</option></select></div>
+        <button class="primary-btn wide" id="finishBtn" type="button" style="margin-top:14px">Sessie afronden</button>
+      </article>
+    </section>
+
+    <section class="history-card" id="historySection">
+      <div class="history-head"><h2>Recente sessies</h2><button class="quiet-btn" id="exportBtn" type="button">Exporteer</button></div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form class="modal-body" id="settingsForm">
+      <div class="modal-head">
+        <div><h2>Jouw trainingsprofiel</h2><p>Eenmalig instellen. Alles blijft alleen in deze browser.</p></div>
+        <button class="icon-btn" id="closeSettings" type="button" aria-label="Sluiten">×</button>
+      </div>
+      <div class="form-grid">
+        <div class="field full"><label for="weights">Beschikbare kettlebells in kg, licht naar zwaar</label><input id="weights" name="weights" value="16, 20, 24" inputmode="decimal" required></div>
+        <div class="field"><label for="mediumWeight">Je technische 5-6RM pressgewicht</label><select id="mediumWeight" name="mediumWeight"></select></div>
+        <div class="field"><label for="daysPerWeek">Iron Cardio-dagen per week</label><select id="daysPerWeek" name="daysPerWeek"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div class="field full">
+          <span class="group-label">Beschikbare vaardigheden en materiaal</span>
+          <div class="check-grid">
+            <label class="check"><input type="checkbox" name="clean" checked> Clean</label>
+            <label class="check"><input type="checkbox" name="snatch" checked> Snatch</label>
+            <label class="check"><input type="checkbox" name="double"> Dubbele kettlebells</label>
+            <label class="check"><input type="checkbox" name="pullup"> Pull-upstang</label>
+            <label class="check"><input type="checkbox" name="lunge" checked> Lunge</label>
+            <label class="check"><input type="checkbox" name="advanced"> Geavanceerde variaties</label>
+          </div>
+        </div>
+        <div class="field full"><label class="check"><input type="checkbox" name="allowHigherReps" checked> Meer dan 5 reps toestaan wanneer de generator dit verantwoordt</label></div>
+      </div>
+      <p class="fineprint">Gebruik alleen bewegingen die je technisch beheerst. Stop bij techniekverlies, pijn of onvoldoende herstel. Deze app vervangt geen coach of medisch advies.</p>
+      <div class="modal-actions"><button class="danger-btn" id="clearData" type="button">Wis gegevens</button><button class="primary-btn" type="submit">Opslaan en genereren</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORE = "iron-cardio-dagtraining-v1";
+      const readinessLabels = ["", "Zwaar / vermoeid", "Onder gemiddeld", "Normaal", "Goed", "Uitstekend"];
+      const state = {
+        profile: null,
+        history: [],
+        progression: {},
+        plan: null,
+        counts: { left: 0, right: 0, double: 0 },
+        setOrder: [],
+        splits: [],
+        timerSeconds: 1200,
+        timerInitial: 1200,
+        timerId: null,
+        timerRunning: false
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        todayLabel: $("todayLabel"), readiness: $("readiness"), readinessOutput: $("readinessOutput"),
+        generateBtn: $("generateBtn"), sessionLabels: $("sessionLabels"), sessionTitle: $("sessionTitle"),
+        sessionSub: $("sessionSub"), sequence: $("sequence"), sideNote: $("sideNote"), sessionMetrics: $("sessionMetrics"),
+        whyCard: $("whyCard"), reasons: $("reasons"), timerDisplay: $("timerDisplay"), timerMeta: $("timerMeta"), timerToggle: $("timerToggle"),
+        timerReset: $("timerReset"), singleCounters: $("singleCounters"), addLeft: $("addLeft"), addRight: $("addRight"),
+        addDouble: $("addDouble"), leftCount: $("leftCount"), rightCount: $("rightCount"), doubleCount: $("doubleCount"),
+        undoSet: $("undoSet"), splits: $("splits"), setCount: $("setCount"), setTarget: $("setTarget"),
+        breathOkay: $("breathOkay"), sessionRpe: $("sessionRpe"), finishBtn: $("finishBtn"), historyList: $("historyList"),
+        historySection: $("historySection"), historyJump: $("historyJump"), exportBtn: $("exportBtn"), settingsBtn: $("settingsBtn"),
+        settingsDialog: $("settingsDialog"), settingsForm: $("settingsForm"), closeSettings: $("closeSettings"),
+        weights: $("weights"), mediumWeight: $("mediumWeight"), clearData: $("clearData"), toast: $("toast")
+      };
+
+      function localDateKey(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function hashString(input) {
+        let h = 2166136261;
+        for (let i = 0; i < input.length; i++) { h ^= input.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return h >>> 0;
+      }
+
+      function seeded(seed) {
+        let a = seed >>> 0;
+        return () => { a += 0x6D2B79F5; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      }
+
+      function pick(list, random) { return list[Math.floor(random() * list.length)]; }
+      function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+      function escapeHtml(value) { return String(value).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+      function save() {
+        localStorage.setItem(STORE, JSON.stringify({
+          profile: state.profile, history: state.history, progression: state.progression, plan: state.plan,
+          live: { date: state.plan?.date, counts: state.counts, setOrder: state.setOrder, splits: state.splits }
+        }));
+      }
+
+      function load() {
+        try {
+          const data = JSON.parse(localStorage.getItem(STORE) || "null");
+          if (data) {
+            state.profile = data.profile || null;
+            state.history = Array.isArray(data.history) ? data.history : [];
+            state.progression = data.progression || {};
+            state.plan = data.plan || null;
+            if (data.live?.date === state.plan?.date) {
+              state.counts = { left:0, right:0, double:0, ...(data.live.counts || {}) };
+              state.setOrder = Array.isArray(data.live.setOrder) ? data.live.setOrder : [];
+              state.splits = Array.isArray(data.live.splits) ? data.live.splits : [];
+            } else if (state.plan?.completed) {
+              state.counts = { left:state.plan.leftSets || 0, right:state.plan.rightSets || 0, double:state.plan.doubleSets || 0 };
+              state.splits = state.plan.splits || [];
+            }
+          }
+        } catch (_) { localStorage.removeItem(STORE); }
+      }
+
+      function notify(message) {
+        els.toast.textContent = message;
+        els.toast.classList.add("show");
+        window.setTimeout(() => els.toast.classList.remove("show"), 2200);
+      }
+
+      function parseWeights(raw) {
+        return [...new Set(raw.split(/[,;\s]+/).map(Number).filter(n => Number.isFinite(n) && n > 0))].sort((a,b) => a-b);
+      }
+
+      function rebuildWeightOptions(selected) {
+        const weights = parseWeights(els.weights.value);
+        els.mediumWeight.innerHTML = weights.map(w => `<option value="${w}" ${Number(selected) === w ? "selected" : ""}>${w} kg</option>`).join("");
+      }
+
+      function defaultProfile() {
+        return { weights: [16,20,24], mediumWeight: 20, daysPerWeek: 3, clean: true, snatch: true, double: false, pullup: false, lunge: true, advanced: false, allowHigherReps: true };
+      }
+
+      function fillSettings() {
+        const p = state.profile || defaultProfile();
+        els.weights.value = p.weights.join(", ");
+        rebuildWeightOptions(p.mediumWeight);
+        els.settingsForm.daysPerWeek.value = String(p.daysPerWeek);
+        ["clean","snatch","double","pullup","lunge","advanced","allowHigherReps"].forEach(k => { els.settingsForm.elements[k].checked = !!p[k]; });
+      }
+
+      function readProfile() {
+        const weights = parseWeights(els.weights.value);
+        if (!weights.length) throw new Error("Voer minimaal één kettlebellgewicht in.");
+        let mediumWeight = Number(els.mediumWeight.value);
+        if (!weights.includes(mediumWeight)) mediumWeight = weights[Math.floor(weights.length / 2)];
+        return {
+          weights, mediumWeight, daysPerWeek: Number(els.settingsForm.daysPerWeek.value),
+          clean: els.settingsForm.clean.checked, snatch: els.settingsForm.snatch.checked,
+          double: els.settingsForm.double.checked, pullup: els.settingsForm.pullup.checked,
+          lunge: els.settingsForm.lunge.checked, advanced: els.settingsForm.advanced.checked,
+          allowHigherReps: els.settingsForm.allowHigherReps.checked
+        };
+      }
+
+      function totalSets() { return state.counts.left + state.counts.right + state.counts.double; }
+
+      function getLoadOptions(profile, benchmark = profile.mediumWeight) {
+        const exact = profile.weights.indexOf(benchmark);
+        const idx = exact >= 0 ? exact : profile.weights.indexOf(profile.mediumWeight);
+        return {
+          light: profile.weights[Math.max(0, idx - 1)] ?? benchmark,
+          medium: profile.weights[Math.max(0, idx)] ?? benchmark,
+          heavy: profile.weights[Math.min(profile.weights.length - 1, idx + 1)] ?? benchmark
+        };
+      }
+
+      function recentCompleted() { return state.history.filter(h => h.completed).slice(0, 16); }
+
+      function chooseEffort(readiness, random) {
+        const recent = recentCompleted();
+        const last = recent[0];
+        const lastThree = recent.slice(0,3).map(h => h.effort);
+        if (readiness <= 2) return "easy";
+        if (last && (last.effort === "hard" || last.sessionRpe === 5 || last.breathOkay === false)) return "easy";
+        if (lastThree.filter(x => x === "hard").length >= 1) return readiness >= 4 ? "medium" : "easy";
+        if (lastThree.filter(x => x === "easy").length >= 2 && readiness >= 4) return random() < .55 ? "hard" : "medium";
+        if (readiness === 5) return random() < .32 ? "hard" : "medium";
+        return random() < .30 ? "easy" : "medium";
+      }
+
+      function availableVariants(profile) {
+        const list = [
+          { id:"classic", name:"Classic", level:"easy", mainstay:true },
+          { id:"traveling", name:"Traveling 2s", level:"medium", mainstay:true },
+          { id:"pressLadder", name:"Pressladder", level:"hard", rare:true },
+          { id:"squatLadder", name:"Squatladder", level:"hard", rare:true },
+          { id:"moving", name:"Moving target", level:"medium", rare:true },
+          { id:"weightLadder", name:"Gewichtsladder", level:"medium", needsWeights:3 },
+          { id:"alternating", name:"Afwisselende gewichten", level:"medium", needsWeights:2 }
+        ];
+        if (profile.lunge) list.push({ id:"lungeKneel", name:"Lunge + half-kneeling press", level:"medium", mainstay:true });
+        if (profile.double) list.push({ id:"double", name:"Double kettlebell", level:"hard", isDouble:true });
+        return list.filter(v => !v.needsWeights || profile.weights.length >= v.needsWeights);
+      }
+
+      function chooseVariant(profile, effort, random) {
+        const recent = recentCompleted();
+        const lastId = recent[0]?.variantId;
+        const lastEight = recent.slice(0,8);
+        let variants = availableVariants(profile).filter(v => v.id !== lastId);
+        if (effort === "easy") variants = variants.filter(v => ["classic","lungeKneel"].includes(v.id));
+        if (effort === "medium") variants = variants.filter(v => v.level !== "hard");
+        if (effort === "hard") variants = variants.filter(v => v.level !== "easy");
+        variants = variants.filter(v => !v.rare || !lastEight.some(h => h.variantId === v.id));
+        if (!variants.length) variants = availableVariants(profile).filter(v => v.id !== lastId);
+        const overdue = variants.find(v => v.mainstay && !recent.slice(0,5).some(h => h.variantId === v.id));
+        return overdue && random() < .62 ? overdue : pick(variants, random);
+      }
+
+      function chooseAddons(profile, variant, effort, random) {
+        if (effort === "easy" || variant.id === "lungeKneel") return [];
+        const candidates = [];
+        if (profile.snatch && !["pressLadder","squatLadder","moving"].includes(variant.id)) candidates.push("snatch");
+        if (profile.pullup) candidates.push("pullup");
+        if (!["pressLadder","moving","double"].includes(variant.id)) candidates.push("extraPress");
+        if (!candidates.length) return [];
+        const desired = effort === "hard" && candidates.length > 1 && random() < .42 ? 2 : (random() < .62 ? 1 : 0);
+        const result = [];
+        while (result.length < desired && candidates.length) result.push(candidates.splice(Math.floor(random()*candidates.length),1)[0]);
+        return result.sort();
+      }
+
+      function eligibleForSixty(variantId) {
+        const quality = recentCompleted().filter(h => h.variantId === variantId && h.breathOkay !== false && (h.sessionRpe || 3) <= 4);
+        return quality.some(h => (h.sets || 0) >= 50) || quality.filter(h => (h.sets || 0) >= 40).length >= 2;
+      }
+
+      function chooseDensity(effort, readiness, variant, addons, random) {
+        const benchmark = variant.id === "classic" && addons.length === 0 && readiness >= 3 && effort !== "easy" && random() < .40;
+        if (benchmark) return { mode:"time", value:30, benchmark:true };
+        const mode = random() < .55 ? "time" : "work";
+        const options = {
+          easy: mode === "time" ? [12,15,20] : [20,24,30],
+          medium: mode === "time" ? [20,25,30] : [30,36,40],
+          hard: mode === "time" ? [25,30,35] : [36,40,50]
+        };
+        if (mode === "work" && effort === "hard" && eligibleForSixty(variant.id)) options.hard.push(60);
+        let value = pick(options[effort], random);
+        if (readiness <= 2) value = options.easy[0];
+        return { mode, value, benchmark:false };
+      }
+
+      function chooseLoad(profile, effort, variant, addons, density, random) {
+        const benchmarkKg = state.progression[variant.id] || profile.mediumWeight;
+        const loads = getLoadOptions(profile, benchmarkKg);
+        let tier = density.benchmark ? "medium" : effort === "easy" ? "light" : effort === "hard" ? "heavy" : "medium";
+        if ((addons.length || ["double","pressLadder","squatLadder"].includes(variant.id)) && tier === "heavy") tier = random() < .68 ? "medium" : "heavy";
+        if (variant.id === "weightLadder") {
+          const ladder = [...new Set([loads.light, loads.medium, loads.heavy])];
+          return { tier:"ladder", label: ladder.join(" → ") + " kg", kg:loads.medium, weights:ladder, benchmarkKg };
+        }
+        if (variant.id === "alternating") {
+          const pair = [...new Set([loads.medium, loads.heavy])];
+          if (pair.length < 2) pair.unshift(loads.light);
+          return { tier:"alternating", label: pair.join(" ↔ ") + " kg", kg:loads.medium, weights:pair, benchmarkKg };
+        }
+        const kg = loads[tier];
+        return { tier, label: variant.isDouble ? `2 × ${kg} kg` : `${kg} kg`, kg, benchmarkKg };
+      }
+
+      function movement(name, reps = 1, note = "") { return { name, reps, note }; }
+      function addonName(id) { return ({snatch:"snatch",pullup:"pull-up",extraPress:"press ×2"})[id] || id; }
+      function structuralKey(variant, addons) { return `${variant.id}|${addons.slice().sort().join("+") || "base"}`; }
+
+      function buildSequence(variant, addons, profile, effort, load, readiness, random, density) {
+        const clean = profile.clean ? "Clean" : "Cheat clean";
+        let moves = [];
+        let sideNote = "Tel iedere zijde apart. Wissel links en rechts af met voldoende rust en fast & loose.";
+        let cycle = null;
+        let higherRepReason = null;
+
+        switch (variant.id) {
+          case "classic": moves = [movement(clean), movement("Military press"), movement("Front squat")]; break;
+          case "traveling":
+            cycle = ["Clean ×2", "Press ×2", "Squat ×2"];
+            moves = [movement(clean,2), movement("Military press"), movement("Front squat")];
+            sideNote = `Verplaats de dubbele rep per set: ${cycle.join(" → ")}. Tel links en rechts afzonderlijk.`;
+            break;
+          case "pressLadder":
+            moves = [movement(clean), movement("Military press","1 → 2 → 3"), movement("Front squat")];
+            sideNote = "Voltooi iedere laddersport links en rechts en begin opnieuw bij één.";
+            break;
+          case "squatLadder":
+            moves = [movement(clean), movement("Military press"), movement("Front squat","1 → 2 → 3")];
+            sideNote = "Voltooi iedere laddersport links en rechts en begin opnieuw bij één.";
+            break;
+          case "moving":
+            cycle = ["Press 1-2-3", "Clean 1-2-3", "Squat 1-2-3"];
+            moves = [movement(clean,"1 → 2 → 3"), movement("Military press"), movement("Front squat")];
+            sideNote = "Ladder achtereenvolgens press, clean en squat. Rond elke sport links en rechts af.";
+            break;
+          case "weightLadder":
+            moves = [movement(clean), movement("Military press"), movement("Front squat")];
+            sideNote = `Doorloop ${load.label}; links en rechts per gewicht. Herhaal zonder de klok te jagen.`;
+            break;
+          case "alternating":
+            moves = [movement(clean), movement("Military press"), movement("Front squat")];
+            sideNote = `Wissel ${load.label} per links-rechts-paar. Houd de uitvoering bij beide gewichten gelijk.`;
+            break;
+          case "double":
+            moves = [movement("Double clean"), movement("Double press"), movement("Double front squat")];
+            sideNote = "Tel iedere bilaterale uitvoering als één set en neem merkbaar meer rust dan bij één bell.";
+            break;
+          case "lungeKneel":
+            moves = [movement(clean), movement("Reverse lunge naar half-kneeling"), movement("Half-kneeling press"), movement("Sta gecontroleerd op")];
+            sideNote = "Tel iedere zijde apart. Houd de overgang rustig en stabiel en wissel links en rechts af.";
+            break;
+        }
+
+        if (addons.includes("extraPress")) {
+          const press = moves.find(m => m.name.includes("Military press"));
+          if (press) press.reps = 2;
+        }
+        if (addons.includes("snatch") && !moves.some(m => m.name.includes("Snatch"))) moves.push(movement("Snatch"));
+        if (addons.includes("pullup")) {
+          moves.push(movement("Pull-up", pick([1,2,3], random)));
+          sideNote += " Doe de pull-up(s) na een volledig links-rechts-paar; beide zijden blijven twee kettlebellsets.";
+        }
+
+        const recent = recentCompleted();
+        const higherAllowed = profile.allowHigherReps && readiness === 5 && effort !== "hard" && load.tier === "light" &&
+          addons.length === 0 && ["classic","lungeKneel"].includes(variant.id) && !recent.slice(0,2).some(h => h.higherReps);
+        if (higherAllowed && random() < .34) {
+          const focus = variant.id === "classic" ? pick(["Military press","Front squat"], random) : "Half-kneeling press";
+          const target = moves.find(m => m.name === focus);
+          if (target) {
+            target.reps = pick([6,7], random);
+            density.value = density.mode === "time" ? Math.min(density.value, 15) : Math.min(density.value, 20);
+            higherRepReason = `${target.reps} reps: lichte bell, uitstekende dagvorm, één focusbeweging en verlaagd totaalvolume.`;
+          }
+        }
+
+        const variantName = addons.length ? `${variant.name} + ${addons.map(addonName).join(" + ")}` : variant.name;
+        return { moves, sideNote, cycle, higherRepReason, variantName };
+      }
+
+      function estimateReps(moves, density, variant) {
+        const numeric = reps => typeof reps === "number" ? reps : String(reps).includes("→") ? 2 : 1;
+        const perSet = moves.reduce((sum,m) => sum + numeric(m.reps), 0);
+        const plannedSets = density.mode === "work" ? density.value : Math.max(12, Math.round(density.value * (variant.isDouble ? 1.15 : 1.8)));
+        return { perSet, estimatedTotal: perSet * plannedSets, plannedSets };
+      }
+
+      function generatePlan(force = false) {
+        if (!state.profile) { fillSettings(); els.settingsDialog.showModal(); return; }
+        const readiness = Number(els.readiness.value);
+        const date = localDateKey();
+        if (!force && state.plan?.date === date && state.plan.readiness === readiness) { renderPlan(); return; }
+        const random = seeded(hashString(`${date}-${readiness}-${state.history.length}-${state.profile.weights.join("-")}`));
+        const effort = chooseEffort(readiness, random);
+        const variant = chooseVariant(state.profile, effort, random);
+        const addons = chooseAddons(state.profile, variant, effort, random);
+        const density = chooseDensity(effort, readiness, variant, addons, random);
+        const load = chooseLoad(state.profile, effort, variant, addons, density, random);
+        const built = buildSequence(variant, addons, state.profile, effort, load, readiness, random, density);
+        const repMath = estimateReps(built.moves, density, variant);
+        const effortNl = { easy:"Licht", medium:"Middel", hard:"Zwaar" }[effort];
+        const densityLabel = density.mode === "time" ? `${density.value} minuten` : `${density.value} sets`;
+        const sessionKey = structuralKey(variant, addons);
+        const comparisonKey = `${sessionKey}|${load.label}|${density.mode}:${density.value}`;
+        const reasons = [];
+        const last = recentCompleted()[0];
+        if (last && (last.effort === "hard" || last.sessionRpe === 5 || last.breathOkay === false)) reasons.push("Hersteldag na een zware of aangepaste sessie.");
+        else if (readiness <= 2) reasons.push("Dagvorm verlaagt belasting en volume.");
+        if (density.benchmark) reasons.push("Dit is een 30-minuten-ijksessie: 30 links + 30 rechts kan een bell-up verdienen.");
+        if (built.higherRepReason) reasons.push(built.higherRepReason);
+
+        state.plan = {
+          schemaVersion:2, date, createdAt:Date.now(), readiness, effort, effortNl,
+          variantId:variant.id, variantName:built.variantName, addons, isDouble:!!variant.isDouble,
+          sessionKey, comparisonKey, density, densityLabel, load, moves:built.moves,
+          sideNote:built.sideNote, cycle:built.cycle, higherReps:!!built.higherRepReason,
+          reasons, perSet:repMath.perSet, estimatedTotal:repMath.estimatedTotal, plannedSets:repMath.plannedSets
+        };
+        state.counts = { left:0, right:0, double:0 };
+        state.setOrder = [];
+        state.splits = [];
+        els.breathOkay.checked = true;
+        els.sessionRpe.value = "3";
+        resetTimer();
+        save();
+        renderPlan();
+        notify("Training voor vandaag gemaakt");
+      }
+
+      function renderPlan() {
+        const p = state.plan;
+        if (!p) return;
+        els.sessionLabels.innerHTML = [
+          `<span class="pill acid">${escapeHtml(p.effortNl)}</span>`,
+          `<span class="pill">${p.density.mode === "time" ? "Tijd gestuurd" : "Werk gestuurd"}</span>`,
+          p.density.benchmark ? '<span class="pill">Bell-up ijkpunt</span>' : "",
+          `<span class="pill">${escapeHtml(["ladder","alternating"].includes(p.load.tier) ? p.load.tier === "ladder" ? "Gewichtsladder" : "Wisselgewicht" : p.load.tier === "light" ? "Licht gewicht" : p.load.tier === "heavy" ? "Zwaar gewicht" : "Middelgewicht")}</span>`
+        ].join("");
+        els.sessionTitle.textContent = p.variantName;
+        els.sessionSub.textContent = `${p.load.label} · ${p.densityLabel}`;
+        els.sequence.innerHTML = p.moves.map((m,i) => `<div class="move-row"><span class="move-no">${String(i+1).padStart(2,"0")}</span><span class="move-name">${escapeHtml(m.name)}</span><span class="move-reps">× ${escapeHtml(m.reps)}</span></div>`).join("");
+        els.sideNote.textContent = p.sideNote;
+        els.sessionMetrics.innerHTML = [
+          ["Belasting", p.load.label],
+          [p.density.mode === "time" ? "Tijdsdoel" : "Werkdoel", p.densityLabel]
+        ].map(([k,v]) => `<div class="metric"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join("");
+        els.reasons.innerHTML = p.reasons.map((r,i) => `<span class="reason ${p.higherReps && i === p.reasons.length-1 ? "override" : ""}">${escapeHtml(r)}</span>`).join("");
+        els.whyCard.classList.toggle("hidden", p.reasons.length === 0);
+        els.setTarget.textContent = p.density.mode === "work" ? `doel ${p.density.value} sets` : "sets vrij binnen de tijd";
+        els.singleCounters.classList.toggle("hidden", !!p.isDouble);
+        els.addDouble.classList.toggle("hidden", !p.isDouble);
+        els.finishBtn.disabled = !!p.completed;
+        els.finishBtn.textContent = p.completed ? "Vandaag voltooid" : "Sessie afronden";
+        state.timerInitial = p.density.mode === "time" ? p.density.value * 60 : 0;
+        if (p.completed) state.timerSeconds = p.density.mode === "time" ? Math.max(0, state.timerInitial - (p.elapsed || 0)) : (p.elapsed || 0);
+        else if (!state.timerRunning) state.timerSeconds = state.timerInitial;
+        els.timerMeta.textContent = p.density.mode === "time" ? "Timer loopt terug. De app bewaart iedere 10 sets automatisch." : "Timer loopt op. Neem de rust die je nodig hebt.";
+        renderCounters();
+        renderTimer();
+      }
+
+      function renderTimer() {
+        const seconds = Math.max(0, state.timerSeconds);
+        const m = Math.floor(seconds / 60);
+        const s = seconds % 60;
+        els.timerDisplay.textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+        els.timerToggle.textContent = state.timerRunning ? "Pauze" : (state.timerSeconds === state.timerInitial ? "Start" : "Verder");
+      }
+
+      function tick() {
+        if (!state.plan) return;
+        if (state.plan.density.mode === "time") {
+          state.timerSeconds = Math.max(0, state.timerSeconds - 1);
+          if (state.timerSeconds === 0) { stopTimer(); notify("Tijd. Rond je huidige set technisch af."); }
+        } else state.timerSeconds += 1;
+        renderTimer();
+      }
+
+      function toggleTimer() {
+        if (!state.plan) return generatePlan();
+        if (state.timerRunning) stopTimer();
+        else { state.timerRunning = true; state.timerId = window.setInterval(tick, 1000); renderTimer(); }
+      }
+
+      function stopTimer() {
+        if (state.timerId) window.clearInterval(state.timerId);
+        state.timerId = null; state.timerRunning = false; renderTimer();
+      }
+
+      function resetTimer() {
+        stopTimer();
+        state.timerInitial = state.plan?.density.mode === "time" ? state.plan.density.value * 60 : 0;
+        state.timerSeconds = state.timerInitial;
+        renderTimer();
+      }
+
+      function elapsedNow() {
+        return state.plan?.density.mode === "time" ? Math.max(0, state.timerInitial - state.timerSeconds) : state.timerSeconds;
+      }
+
+      function formatTime(seconds) {
+        const value = Math.max(0, Math.round(seconds || 0));
+        return `${Math.floor(value/60)}:${String(value%60).padStart(2,"0")}`;
+      }
+
+      function renderSplits() {
+        els.splits.innerHTML = state.splits.length ? state.splits.map(s => `<span class="split">${s.set} · ${formatTime(s.elapsed)}</span>`).join("") : '<span class="empty" style="padding:0">Splits verschijnen bij 10, 20, 30…</span>';
+      }
+
+      function renderCounters() {
+        els.leftCount.textContent = state.counts.left;
+        els.rightCount.textContent = state.counts.right;
+        els.doubleCount.textContent = state.counts.double;
+        els.setCount.textContent = totalSets();
+        renderSplits();
+      }
+
+      function addSet(side) {
+        if (!state.plan || state.plan.completed) return;
+        if (state.plan.isDouble && side !== "double") return;
+        if (!state.plan.isDouble && !["left","right"].includes(side)) return;
+        if (totalSets() === 0 && !state.timerRunning && state.timerSeconds === state.timerInitial) toggleTimer();
+        state.counts[side] += 1;
+        state.setOrder.push(side);
+        const total = totalSets();
+        if (total % 10 === 0) {
+          state.splits.push({ set:total, elapsed:elapsedNow(), left:state.counts.left, right:state.counts.right, double:state.counts.double });
+          notify(`${total} sets · split ${formatTime(elapsedNow())} · check techniek`);
+        }
+        renderCounters();
+        save();
+      }
+
+      function undoSet() {
+        if (!state.setOrder.length || state.plan?.completed) return;
+        const side = state.setOrder.pop();
+        state.counts[side] = Math.max(0, state.counts[side] - 1);
+        const total = totalSets();
+        state.splits = state.splits.filter(s => s.set <= total);
+        renderCounters();
+        save();
+      }
+
+      function evaluateProgress(entry) {
+        const quality = entry.breathOkay && entry.sessionRpe <= 4 && entry.balanced;
+        const previous = state.history.find(h => h.comparisonKey === entry.comparisonKey && h.breathOkay !== false && (h.sessionRpe || 3) <= 4 && h.balanced !== false);
+        let message = "";
+        if (quality && previous) {
+          if (entry.density.mode === "time" && entry.sets > (previous.sets || 0)) message = `Progressie · +${entry.sets - previous.sets} sets`;
+          if (entry.density.mode === "work" && entry.elapsed > 0 && previous.elapsed > entry.elapsed) message = `Progressie · ${formatTime(previous.elapsed - entry.elapsed)} sneller`;
+          if (!message && entry.sets === previous.sets && entry.sessionRpe < (previous.sessionRpe || 3)) message = "Progressie · lagere zwaarte";
+        }
+
+        const exactBellTest = entry.variantId === "classic" && (!entry.addons || entry.addons.length === 0) && !entry.isDouble &&
+          entry.leftSets >= 30 && entry.rightSets >= 30 && entry.sets >= 60 && entry.elapsed <= 1800 && quality;
+        if (exactBellTest) {
+          const weights = state.profile.weights;
+          const idx = weights.indexOf(entry.load.kg);
+          const next = idx >= 0 ? weights[idx + 1] : null;
+          if (next) {
+            entry.bellUp = { earned:true, fromKg:entry.load.kg, toKg:next };
+            state.progression.classic = next;
+            message = `Bell-up · ${entry.load.kg} → ${next} kg`;
+          } else {
+            entry.bellUp = { earned:true, fromKg:entry.load.kg, toKg:null };
+            message = "Bell-up-norm · zwaarste bell gehaald";
+          }
+        }
+        if (!quality) message = "Geen opschaling · kwaliteit/herstel";
+        return message;
+      }
+
+      function finishSession() {
+        if (!state.plan) return;
+        if (state.plan.completed) return notify("De training van vandaag staat al in je logboek.");
+        if (totalSets() === 0) return notify("Nog geen sets om op te slaan.");
+        const elapsed = elapsedNow();
+        const sessionRpe = Number(els.sessionRpe.value);
+        const balanced = state.plan.isDouble || Math.abs(state.counts.left - state.counts.right) <= 1;
+        const entry = {
+          ...state.plan, completed:true, completedAt:Date.now(), sets:totalSets(), elapsed,
+          leftSets:state.counts.left, rightSets:state.counts.right, doubleSets:state.counts.double,
+          splits:[...state.splits], breathOkay:els.breathOkay.checked, sessionRpe, balanced
+        };
+        entry.progressMessage = evaluateProgress(entry);
+        state.history.unshift(entry);
+        state.history = state.history.slice(0,150);
+        state.plan = entry;
+        stopTimer();
+        save();
+        renderPlan();
+        renderHistory();
+        if (!balanced) notify("Opgeslagen, maar links/rechts was niet in balans; geen progressie toegekend.");
+        else notify(entry.progressMessage || "Sessie opgeslagen. Sterk werk.");
+      }
+
+      function renderHistory() {
+        const items = state.history.slice(0,10);
+        if (!items.length) { els.historyList.innerHTML = '<div class="empty">Je afgeronde sessies verschijnen hier. De generator vergelijkt alleen identieke sessiehandtekeningen.</div>'; return; }
+        els.historyList.innerHTML = items.map(h => {
+          const date = new Date(h.completedAt || h.createdAt);
+          const dateLabel = date.toLocaleDateString("nl-NL", { day:"2-digit", month:"short" });
+          const countLabel = h.isDouble ? `${h.doubleSets ?? h.sets ?? 0} sets` : h.leftSets != null ? `${h.sets} sets (${h.leftSets}L/${h.rightSets}R)` : `${h.sets || 0} sets`;
+          const badge = h.progressMessage ? `<span class="progress-badge ${h.bellUp?.earned ? "bell" : ""}">${escapeHtml(h.progressMessage)}</span>` : "";
+          return `<div class="history-item"><div class="history-date">${escapeHtml(dateLabel)}</div><div class="history-main"><strong>${escapeHtml(h.variantName)}</strong><span>${escapeHtml(h.load.label)} · ${escapeHtml(h.effortNl)}</span>${badge}</div><div class="history-stat">${escapeHtml(countLabel)} · ${formatTime(h.elapsed)}</div></div>`;
+        }).join("");
+      }
+
+      function exportData() {
+        const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), profile:state.profile, history:state.history }, null, 2)], {type:"application/json"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = `iron-cardio-log-${localDateKey()}.json`; a.click();
+        URL.revokeObjectURL(url); notify("Logboek geëxporteerd");
+      }
+
+      function initEvents() {
+        els.readiness.addEventListener("input", () => { els.readinessOutput.textContent = readinessLabels[Number(els.readiness.value)]; });
+        els.generateBtn.addEventListener("click", () => generatePlan(true));
+        els.settingsBtn.addEventListener("click", () => { fillSettings(); els.settingsDialog.showModal(); });
+        els.closeSettings.addEventListener("click", () => els.settingsDialog.close());
+        els.weights.addEventListener("change", () => rebuildWeightOptions(state.profile?.mediumWeight));
+        els.settingsForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          try { state.profile = readProfile(); state.plan = null; save(); els.settingsDialog.close(); generatePlan(true); }
+          catch (error) { notify(error.message); }
+        });
+        els.clearData.addEventListener("click", () => {
+          if (!window.confirm("Profiel en volledig logboek wissen?")) return;
+          localStorage.removeItem(STORE); state.profile = null; state.history = []; state.plan = null; fillSettings(); renderHistory(); notify("Gegevens gewist");
+        });
+        els.timerToggle.addEventListener("click", toggleTimer);
+        els.timerReset.addEventListener("click", resetTimer);
+        els.addLeft.addEventListener("click", () => addSet("left"));
+        els.addRight.addEventListener("click", () => addSet("right"));
+        els.addDouble.addEventListener("click", () => addSet("double"));
+        els.undoSet.addEventListener("click", undoSet);
+        els.finishBtn.addEventListener("click", finishSession);
+        els.historyJump.addEventListener("click", () => els.historySection.scrollIntoView({behavior:"smooth"}));
+        els.exportBtn.addEventListener("click", exportData);
+        document.addEventListener("keydown", (event) => {
+          if (event.target.matches("input,select") || els.settingsDialog.open) return;
+          if (event.code === "Space") { event.preventDefault(); toggleTimer(); }
+          if (event.key.toLowerCase() === "l") addSet("left");
+          if (event.key.toLowerCase() === "r") addSet("right");
+        });
+      }
+
+      function init() {
+        load();
+        els.todayLabel.textContent = new Date().toLocaleDateString("nl-NL", { weekday:"long", day:"numeric", month:"long" });
+        els.readinessOutput.textContent = readinessLabels[Number(els.readiness.value)];
+        initEvents(); renderHistory();
+        if (!state.profile) { fillSettings(); els.settingsDialog.showModal(); }
+        else {
+          const todayPlan = state.plan?.date === localDateKey();
+          if (todayPlan && state.plan.schemaVersion === 2) renderPlan(); else generatePlan(true);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
