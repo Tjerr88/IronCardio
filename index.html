@@ -111,7 +111,6 @@
     .why-card h2, .control-card h2, .history-card h2 { margin: 0 0 10px; font-size: 1.1rem; letter-spacing: -.025em; }
     .reason-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .reason { padding: 8px 11px; border-radius: 10px; background: #f0ede5; color: #4f574d; font-size: .82rem; font-weight: 700; }
-    .reason.override { background: #fff0c5; color: #765300; border: 1px solid #ebce75; }
 
     .controls-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
     .timer-display { font-size: clamp(3.7rem, 11vw, 7rem); font-weight: 950; line-height: 1; letter-spacing: -.075em; font-variant-numeric: tabular-nums; }
@@ -278,7 +277,6 @@
             <label class="check"><input type="checkbox" name="lunge" checked> Lunge</label>
           </div>
         </div>
-        <div class="field full"><label class="check"><input type="checkbox" name="allowHigherReps" checked> Allow more than 5 reps when justified</label></div>
       </div>
       <p class="fineprint">Use only skills you own. Stop for pain or loss of technique. This app does not replace coaching or medical advice.</p>
       <div class="modal-actions"><button class="danger-btn" id="clearData" type="button">Clear data</button><button class="primary-btn" type="submit">Save and generate</button></div>
@@ -389,7 +387,7 @@
       }
 
       function defaultProfile() {
-        return { weights:[16,20,24,28,32], mediumWeight:28, pressReps:8, maxMinutes:30, goal:"balanced", clean:true, snatch:true, double:false, pullup:false, lunge:true, allowHigherReps:true };
+        return { weights:[16,20,24,28,32], mediumWeight:28, pressReps:8, maxMinutes:30, goal:"balanced", clean:true, snatch:true, double:false, pullup:false, lunge:true };
       }
 
       function fillSettings() {
@@ -399,7 +397,7 @@
         els.pressReps.value = p.pressReps || 6;
         els.maxMinutes.value = String(p.maxMinutes || 30);
         els.goal.value = p.goal || "balanced";
-        ["clean","snatch","double","pullup","lunge","allowHigherReps"].forEach(k => { els.settingsForm.elements[k].checked = !!p[k]; });
+        ["clean","snatch","double","pullup","lunge"].forEach(k => { els.settingsForm.elements[k].checked = !!p[k]; });
       }
 
       function readProfile() {
@@ -412,8 +410,7 @@
           maxMinutes:Number(els.maxMinutes.value), goal:els.goal.value,
           clean: els.settingsForm.clean.checked, snatch: els.settingsForm.snatch.checked,
           double: els.settingsForm.double.checked, pullup: els.settingsForm.pullup.checked,
-          lunge: els.settingsForm.lunge.checked,
-          allowHigherReps: els.settingsForm.allowHigherReps.checked
+          lunge: els.settingsForm.lunge.checked
         };
       }
 
@@ -453,7 +450,9 @@
           { id:"weightLadder", name:"Weight ladder", level:"medium", needsWeights:3 },
           { id:"alternating", name:"Alternating weights", level:"medium", needsWeights:2 }
         ];
+        if (profile.lunge) list.push({ id:"reverseLunge", name:"Clean + press + reverse lunge", level:"medium", mainstay:true });
         if (profile.lunge) list.push({ id:"lungeKneel", name:"Lunge + half-kneeling press", level:"medium", mainstay:true });
+        if (profile.lunge && profile.snatch) list.push({ id:"slidingSingle", name:"Sliding single", level:"hard", mainstay:true });
         if (profile.double) list.push({ id:"double", name:"Double kettlebell", level:"hard", isDouble:true });
         return list.filter(v => !v.needsWeights || profile.weights.length >= v.needsWeights);
       }
@@ -472,15 +471,15 @@
         if (overdue && random() < .52) return overdue;
         const preferred = {
           strength:["pressLadder","weightLadder","alternating","classic"],
-          endurance:["traveling","classic","double"],
-          skill:["moving","traveling","lungeKneel"]
+          endurance:["traveling","classic","double","slidingSingle"],
+          skill:["moving","traveling","reverseLunge","lungeKneel","slidingSingle"]
         }[profile.goal] || [];
         const goalOptions = variants.filter(v => preferred.includes(v.id));
         return goalOptions.length && random() < .58 ? pick(goalOptions, random) : pick(variants, random);
       }
 
       function chooseAddons(profile, variant, effort, random) {
-        if (effort === "easy" || variant.id === "lungeKneel") return [];
+        if (effort === "easy" || ["lungeKneel","slidingSingle"].includes(variant.id)) return [];
         const candidates = [];
         if (profile.snatch && !["pressLadder","squatLadder","moving"].includes(variant.id)) candidates.push("snatch");
         if (profile.pullup) candidates.push("pullup");
@@ -531,6 +530,8 @@
         const loads = getLoadOptions(profile, benchmarkKg);
         let tier = density.benchmark ? "medium" : effort === "easy" ? "light" : effort === "hard" ? "heavy" : "medium";
         if ((addons.length || ["double","pressLadder","squatLadder"].includes(variant.id)) && tier === "heavy") tier = random() < .68 ? "medium" : "heavy";
+        if (profile.pressReps <= 4 && tier === "heavy") tier = "medium";
+        if (profile.pressReps <= 4 && (addons.includes("extraPress") || ["pressLadder","double"].includes(variant.id))) tier = "light";
         if (variant.id === "weightLadder") {
           const ladder = [...new Set([loads.light, loads.medium, loads.heavy])];
           return { tier:"ladder", label: ladder.join(" → ") + " kg", kg:loads.medium, weights:ladder, benchmarkKg };
@@ -553,7 +554,6 @@
         let moves = [];
         let sideNote = "Count each side separately. Alternate left and right with enough rest and fast & loose.";
         let cycle = null;
-        let higherRepReason = null;
 
         switch (variant.id) {
           case "classic": moves = [movement(clean), movement("Military press"), movement("Front squat")]; break;
@@ -591,6 +591,15 @@
             moves = [movement(clean), movement("Reverse lunge to half-kneeling"), movement("Half-kneeling press"), movement("Stand with control")];
             sideNote = "Count each side separately. Keep the transition controlled and alternate left and right.";
             break;
+          case "reverseLunge":
+            moves = [movement(clean), movement("Military press"), movement("Reverse lunge")];
+            sideNote = "Count each side separately. Alternate left and right with full recovery.";
+            break;
+          case "slidingSingle":
+            cycle = ["1 / 2 / 2 / 2", "2 / 1 / 2 / 2", "2 / 2 / 1 / 2", "2 / 2 / 2 / 1"];
+            moves = [movement(clean,"1 ↔ 2"), movement("Military press","1 ↔ 2"), movement("Reverse lunge","1 ↔ 2"), movement("Snatch","1 ↔ 2")];
+            sideNote = `Clean / press / reverse lunge / snatch: ${cycle.join(" → ")}. Complete each pattern left and right before sliding the single.`;
+            break;
         }
 
         if (addons.includes("extraPress")) {
@@ -599,30 +608,22 @@
         }
         if (addons.includes("snatch") && !moves.some(m => m.name.includes("Snatch"))) moves.push(movement("Snatch"));
         if (addons.includes("pullup")) {
-          moves.push(movement("Pull-up", pick([1,2,3], random)));
-          sideNote += " Do the pull-up(s) after a complete left-right pair; the two sides remain two kettlebell sets.";
+          moves.push(movement("Pull-up",2));
+          sideNote += variant.isDouble
+            ? " Do 2 pull-ups after every double-kettlebell set."
+            : " Sequence: left set → right set → 2 pull-ups. Count the kettlebell work as two sets.";
         }
 
-        const recent = recentCompleted();
-        const higherAllowed = profile.allowHigherReps && profile.pressReps >= 7 && readiness === 5 && effort !== "hard" && load.tier === "light" &&
-          addons.length === 0 && ["classic","lungeKneel"].includes(variant.id) && !recent.slice(0,2).some(h => h.higherReps);
-        if (higherAllowed && random() < .34) {
-          const focus = variant.id === "classic" ? pick(["Military press","Front squat"], random) : "Half-kneeling press";
-          const target = moves.find(m => m.name === focus);
-          if (target) {
-            target.reps = pick([6, Math.min(8, profile.pressReps)], random);
-            density.value = density.mode === "time" ? Math.min(density.value, 15) : Math.min(density.value, 20);
-            higherRepReason = `${target.reps} reps: light bell, excellent readiness, one focus lift, and reduced total volume.`;
-          }
-        }
+        const overCap = moves.find(move => (String(move.reps).match(/\d+/g) || []).some(value => Number(value) > 3));
+        if (overCap) throw new Error(`Rep cap exceeded for ${overCap.name}`);
 
         const variantName = addons.length ? `${variant.name} + ${addons.map(addonName).join(" + ")}` : variant.name;
-        return { moves, sideNote, cycle, higherRepReason, variantName };
+        return { moves, sideNote, cycle, variantName };
       }
 
       function estimateReps(moves, density, variant) {
         const numeric = reps => typeof reps === "number" ? reps : String(reps).includes("→") ? 2 : 1;
-        const perSet = moves.reduce((sum,m) => sum + numeric(m.reps), 0);
+        const perSet = variant.id === "slidingSingle" ? 7 : moves.reduce((sum,m) => sum + numeric(m.reps), 0);
         const plannedSets = density.mode === "work" ? density.value : Math.max(12, Math.round(density.value * (variant.isDouble ? 1.15 : 1.8)));
         return { perSet, estimatedTotal: perSet * plannedSets, plannedSets };
       }
@@ -649,13 +650,12 @@
         if (last && (last.effort === "hard" || last.sessionRpe === 5 || last.breathOkay === false)) reasons.push("Recovery day after a hard or modified session.");
         else if (readiness <= 2) reasons.push("Readiness reduces load and volume.");
         if (density.benchmark) reasons.push("30-minute benchmark: 30 left + 30 right can earn a bell-up.");
-        if (built.higherRepReason) reasons.push(built.higherRepReason);
 
         state.plan = {
           schemaVersion:2, date, createdAt:Date.now(), readiness, effort, effortNl,
           variantId:variant.id, variantName:built.variantName, addons, isDouble:!!variant.isDouble,
           sessionKey, comparisonKey, density, densityLabel, load, moves:built.moves,
-          sideNote:built.sideNote, cycle:built.cycle, higherReps:!!built.higherRepReason,
+          sideNote:built.sideNote, cycle:built.cycle,
           reasons, perSet:repMath.perSet, estimatedTotal:repMath.estimatedTotal, plannedSets:repMath.plannedSets
         };
         state.counts = { left:0, right:0, double:0 };
@@ -686,7 +686,7 @@
           ["Load", p.load.label],
           [p.density.mode === "time" ? "Time" : "Work", p.densityLabel]
         ].map(([k,v]) => `<div class="metric"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join("");
-        els.reasons.innerHTML = p.reasons.map((r,i) => `<span class="reason ${p.higherReps && i === p.reasons.length-1 ? "override" : ""}">${escapeHtml(r)}</span>`).join("");
+        els.reasons.innerHTML = p.reasons.map(r => `<span class="reason">${escapeHtml(r)}</span>`).join("");
         els.whyCard.classList.toggle("hidden", p.reasons.length === 0);
         els.setTarget.textContent = p.density.mode === "work" ? `target ${p.density.value} sets` : "open sets within the time";
         els.singleCounters.classList.toggle("hidden", !!p.isDouble);
